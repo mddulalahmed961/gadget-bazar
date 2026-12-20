@@ -1,67 +1,85 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gadget Bazar | মোবাইল Accessories</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gadget Bazar</title>
 <style>
-:root{--navy:#142b46;--blue:#1769aa;--bg:#f4f7fb;--ink:#172334;--muted:#64748b;--line:#e5eaf1}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-size:24px;font-weight:800;letter-spacing:.2px}.brand span{color:#7dd3fc}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
-nav button{background:#29435f}.light{background:white;color:var(--navy)}.hero{padding:34px 5%;background:linear-gradient(115deg,#e0f2fe,#f8fafc);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;color:var(--navy)}.hero p{color:#475569;margin:0 0 18px}.hero .tag{color:var(--blue);font-weight:800}
-.wrap{max-width:1150px;margin:auto;padding:24px 5%}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tools input,.tools select,input,textarea,select{padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white}.tools input{flex:1;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 4px 14px #0f172a08}.pic{height:150px;background:#eaf2f9;display:grid;place-items:center;font-size:62px}.info{padding:14px}.info h3{margin:0 0 6px;font-size:17px}.muted{color:var(--muted);font-size:13px}.price{font-size:20px;font-weight:800;color:var(--blue);margin:10px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-title h2{margin:0;color:var(--navy)}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:15px 0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.formgrid input,.formgrid select,.formgrid textarea{width:100%}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}
-footer{background:var(--navy);color:#dbeafe;padding:24px 5%;text-align:center;margin-top:30px}
-#cartList .cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:12px;border-radius:10px;font-size:13px}
-.badge{font-size:12px;background:#e0f2fe;color:#075985;padding:4px 8px;border-radius:20px}
-@media(max-width:550px){header{padding:13px 4%}.wrap{padding:20px 4%}.hero{padding:28px 4%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pic{height:115px;font-size:48px}.info{padding:10px}.info h3{font-size:15px}.price{font-size:17px}.info button{padding:9px;font-size:12px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
+header{background:#102d59;color:white;padding:18px 15px}
+.logo{font-size:27px;font-weight:bold;color:#ffcf42}
+header p{margin:7px 0 0}
+.search{padding:15px;background:white}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+nav{display:flex;gap:9px;overflow:auto;padding:12px;background:white}
+nav button{border:0;background:#eaf1ff;padding:11px 15px;border-radius:20px;white-space:nowrap}
+.hero{margin:14px;padding:25px;border-radius:14px;background:linear-gradient(120deg,#123a76,#168bd0);color:white}
+.hero h2{font-size:25px}
+.hero p{line-height:1.6}
+h2.section{margin:20px 14px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.product{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #0001}
+.pic{height:115px;background:#edf3fb;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:55px}
+.product h3{font-size:15px}
+.price{color:#087bce;font-weight:bold;font-size:18px}
+.product button{width:100%;padding:11px;background:#1264c5;color:white;border:0;border-radius:8px}
+footer{background:#102d59;color:white;text-align:center;padding:25px;margin-top:25px}
 </style>
 </head>
 <body>
-<header><div class="brand">Gadget <span>Bazar</span></div><nav>
-<button onclick="scrollToId('products')">পণ্য</button><button onclick="openCart()">কার্ট <span id="cartCount">0</span></button><button onclick="adminLogin()">Admin</button>
-</nav></header>
-<section class="hero"><div><div class="tag">বাংলাদেশজুড়ে ডেলিভারি</div><h1>আপনার পছন্দের<br>মোবাইল Accessories</h1><p>কভার, চার্জার, ইয়ারফোন, পাওয়ার ব্যাংক আরও অনেক কিছু।</p><button onclick="scrollToId('products')">কেনাকাটা শুরু করুন</button></div><div style="font-size:105px">📱🎧</div></section>
-<main class="wrap">
-<section id="products"><div class="section-title"><h2>জনপ্রিয় পণ্য</h2><span class="badge">Demo Store</span></div>
-<div class="tools"><input id="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">সব ক্যাটাগরি</option><option>মোবাইল কভার</option><option>চার্জার ও কেবল</option><option>ইয়ারফোন</option><option>অন্যান্য</option></select></div>
-<div class="grid" id="productGrid"></div></section>
-<section id="admin" class="hidden"><div class="panel"><div class="section-title"><h2>Admin Dashboard</h2><button class="light" onclick="closeAdmin()">বন্ধ করুন</button></div>
-<p class="notice">এটি প্রাথমিক ডেমো। এখানে যোগ/পরিবর্তন করা পণ্য এই ব্রাউজারেই সেভ থাকে। লাইভ সাইটে সব ক্রেতার কাছে দেখাতে নিরাপদ সার্ভার ও ডেটাবেস যুক্ত করতে হবে।</p>
-<h3>নতুন পণ্য যোগ করুন</h3><div class="formgrid"><input id="pname" placeholder="পণ্যের নাম"><input id="pprice" type="number" placeholder="দাম (৳)"><select id="pcat"><option>মোবাইল কভার</option><option>চার্জার ও কেবল</option><option>ইয়ারফোন</option><option>অন্যান্য</option></select><input id="pemoji" placeholder="ছবি/ইমোজি (যেমন 📱)" value="📱"></div><p><button onclick="addProduct()">পণ্য যোগ করুন</button></p>
-<h3>পণ্যের তালিকা</h3><div id="adminProducts"></div><h3>অর্ডারসমূহ</h3><div id="orders"></div></div></section>
-<section id="cart" class="hidden"><div class="panel"><div class="section-title"><h2>তোমার কার্ট</h2><button class="light" onclick="closeCart()">ফিরে যান</button></div><div id="cartList"></div><h3 id="total"></h3><h3>অর্ডার তথ্য</h3><div class="formgrid"><input id="cname" placeholder="আপনার নাম"><input id="phone" placeholder="মোবাইল নম্বর"><input id="district" placeholder="জেলা"><input id="address" placeholder="সম্পূর্ণ ঠিকানা"></div><p><select id="payment"><option>Cash on Delivery</option><option>বিকাশ</option><option>নগদ</option><option>অনলাইন পেমেন্ট</option></select></p><p class="notice">বিকাশ/নগদ ও অনলাইন পেমেন্ট এখনো পেমেন্ট গেটওয়ের সঙ্গে যুক্ত নয়। লাইভ করার আগে মার্চেন্ট অ্যাকাউন্ট সংযোগ করতে হবে।</p><button onclick="placeOrder()">অর্ডার নিশ্চিত করুন</button></div></section>
-</main>
-<footer><b>Gadget Bazar</b><br>বাংলাদেশের মোবাইল Accessories শপ<br><small>নাম, পণ্য ও ডিজাইন পরে পরিবর্তন করা যাবে।</small></footer>
+<header>
+<div class="logo">🛍️ Gadget Bazar</div>
+<p>আপনার পছন্দের গ্যাজেট, এক জায়গায়!</p>
+</header>
+<div class="search">
+<input id="search" placeholder="পণ্য খুঁজুন..." oninput="filterProducts()">
+</div>
+<nav>
+<button onclick="showCategory('সব')">সব পণ্য</button>
+<button onclick="showCategory('কভার')">কভার</button>
+<button onclick="showCategory('চার্জার')">চার্জার</button>
+<button onclick="showCategory('ইয়ারফোন')">ইয়ারফোন</button>
+<button onclick="showCategory('পাওয়ার ব্যাংক')">পাওয়ার ব্যাংক</button>
+<button onclick="showCategory('স্মার্টওয়াচ')">স্মার্টওয়াচ</button>
+</nav>
+<div class="hero">
+<h2>Welcome to Gadget Bazar!</h2>
+<p>সেরা গ্যাজেট এখন আপনার হাতের নাগালে।<br>সারা বাংলাদেশে ডেলিভারি।</p>
+</div>
+<h2 class="section">⭐ জনপ্রিয় পণ্য</h2>
+<div class="products" id="products"></div>
+<footer>
+<h2>Gadget Bazar</h2>
+<p>বিশ্বস্ত অনলাইন গ্যাজেট শপ</p>
+<p>সারা বাংলাদেশে ডেলিভারি</p>
+</footer>
 <script>
-let products=JSON.parse(localStorage.getItem('gb_products')||'null')||[
-{id:1,name:'প্রিমিয়াম মোবাইল কভার',price:250,cat:'মোবাইল কভার',emoji:'📱'},
-{id:2,name:'ফাস্ট চার্জার',price:550,cat:'চার্জার ও কেবল',emoji:'🔌'},
-{id:3,name:'USB Type-C কেবল',price:180,cat:'চার্জার ও কেবল',emoji:'🔗'},
-{id:4,name:'ওয়্যারলেস ইয়ারবাড',price:950,cat:'ইয়ারফোন',emoji:'🎧'},
-{id:5,name:'স্ক্রিন প্রটেক্টর',price:120,cat:'অন্যান্য',emoji:'🛡️'},
-{id:6,name:'পাওয়ার ব্যাংক',price:1250,cat:'অন্যান্য',emoji:'🔋'}];
-let cart=JSON.parse(localStorage.getItem('gb_cart')||'[]'),orders=JSON.parse(localStorage.getItem('gb_orders')||'[]');
-function save(){localStorage.setItem('gb_products',JSON.stringify(products));localStorage.setItem('gb_cart',JSON.stringify(cart));localStorage.setItem('gb_orders',JSON.stringify(orders))}
-function taka(n){return '৳'+Number(n).toLocaleString('bn-BD')}
-function renderProducts(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.cat===c));document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="card"><div class="pic">${p.emoji||'📦'}</div><div class="info"><h3>${p.name}</h3><div class="muted">${p.cat}</div><div class="price">${taka(p.price)}</div><button onclick="addCart(${p.id})">কার্টে যোগ করুন</button></div></article>`).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>';document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
-function addCart(id){let x=cart.find(a=>a.id===id);x?x.qty++:cart.push({id,qty:1});save();renderProducts();alert('কার্টে যোগ হয়েছে')}
-function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function openCart(){document.getElementById('cart').classList.remove('hidden');document.getElementById('admin').classList.add('hidden');renderCart();scrollToId('cart')}
-function closeCart(){document.getElementById('cart').classList.add('hidden')}
-function renderCart(){let el=document.getElementById('cartList'),sum=0;el.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return '';sum+=p.price*x.qty;return `<div class="cartline"><span>${p.name} × ${x.qty}</span><b>${taka(p.price*x.qty)} <button class="light" onclick="removeCart(${p.id})">×</button></b></div>`}).join('')||'কার্ট খালি';document.getElementById('total').textContent='মোট: '+taka(sum)}
-function removeCart(id){cart=cart.filter(x=>x.id!==id);save();renderCart();renderProducts()}
-function placeOrder(){if(!cart.length)return alert('কার্ট খালি');let name=cname.value.trim(),phoneNo=phone.value.trim(),dist=district.value.trim(),addr=address.value.trim();if(!name||!phoneNo||!dist||!addr)return alert('সব তথ্য পূরণ করুন');let items=cart.map(x=>{let p=products.find(p=>p.id===x.id);return {name:p.name,qty:x.qty,price:p.price}});let total=items.reduce((s,x)=>s+x.qty*x.price,0);orders.unshift({id:Date.now(),name,phone:phoneNo,district:dist,address:addr,payment:payment.value,items,total,status:'নতুন'});save();cart=[];save();closeCart();renderProducts();alert('ডেমো অর্ডার নেওয়া হয়েছে। লাইভ অর্ডারের জন্য সার্ভার সংযোগ লাগবে।')}
-function adminLogin(){let pass=prompt('ডেমো Admin পাসওয়ার্ড দিন (1234):');if(pass==='1234'){document.getElementById('admin').classList.remove('hidden');document.getElementById('cart').classList.add('hidden');renderAdmin();scrollToId('admin')}else if(pass!==null)alert('পাসওয়ার্ড সঠিক নয়')}
-function closeAdmin(){document.getElementById('admin').classList.add('hidden')}
-function addProduct(){let name=pname.value.trim(),price=Number(pprice.value),cat=pcat.value,emoji=pemoji.value.trim()||'📦';if(!name||price<=0)return alert('নাম ও সঠিক দাম দিন');products.push({id:Date.now(),name,price,cat,emoji});save();pname.value='';pprice.value='';renderProducts();renderAdmin()}
-function delProduct(id){if(confirm('পণ্যটি মুছবেন?')){products=products.filter(p=>p.id!==id);save();renderProducts();renderAdmin()}}
-function renderAdmin(){document.getElementById('adminProducts').innerHTML='<table><tr><th>পণ্য</th><th>দাম</th><th></th></tr>'+products.map(p=>`<tr><td>${p.emoji} ${p.name}</td><td>${taka(p.price)}</td><td><button onclick="delProduct(${p.id})">মুছুন</button></td></tr>`).join('')+'</table>';document.getElementById('orders').innerHTML=orders.length?orders.map(o=>`<div class="panel"><b>অর্ডার #${o.id}</b><br>${o.name} | ${o.phone}<br>${o.district}, ${o.address}<br>${o.items.map(i=>i.name+' × '+i.qty).join(', ')}<br><b>${taka(o.total)}</b> | ${o.payment}</div>`).join(''):'এখনো কোনো অর্ডার নেই।'}
-renderProducts();
+const items=[
+["📱","মোবাইল কভার","কভার",250],
+["🔌","ফাস্ট চার্জার","চার্জার",450],
+["🎧","ওয়্যারলেস ইয়ারফোন","ইয়ারফোন",650],
+["🔋","পাওয়ার ব্যাংক","পাওয়ার ব্যাংক",1200],
+["⌚","স্মার্টওয়াচ","স্মার্টওয়াচ",1500],
+["🎵","ব্লুটুথ ইয়ারফোন","ইয়ারফোন",850],
+["🔌","USB ক্যাবল","চার্জার",150],
+["📱","প্রটেক্টিভ কভার","কভার",300]
+];
+let category="সব";
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("products").innerHTML=items.filter(p=>(category==="সব"||p[2]===category)&&p[1].toLowerCase().includes(q)).map(p=>`
+<div class="product">
+<div class="pic">${p[0]}</div>
+<h3>${p[1]}</h3>
+<div class="price">৳ ${p[3]}</div>
+<button onclick="alert('এটি নমুনা পণ্য। অর্ডার ব্যবস্থা পরে যুক্ত হবে।')">অর্ডার করুন</button>
+</div>`).join("");
+}
+function showCategory(c){category=c;render()}
+function filterProducts(){render()}
+render();
 </script>
-</body></html>
+</body>
+</html>
