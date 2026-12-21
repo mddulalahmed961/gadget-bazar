@@ -90,6 +90,10 @@ document.getElementById("products").innerHTML=items.filter(p=>(category==="স�
 function showCategory(c){category=c;render()}
 function filterProducts(){render()}
 render();
-</script>
+</script> <div id="cart">
+  <h2>🛒 আমার শপিং কার্ট</h2>
+  <div id="cartItems">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
+  <h3 id="cartTotal">মোট: ৳ 0</h3>
+</div>
 </body>
 </html>
