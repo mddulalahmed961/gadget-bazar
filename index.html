@@ -84,10 +84,17 @@ document.getElementById("products").innerHTML=items.filter(p=>(category==="স�
 <div class="pic">${p[0]}</div>
 <h3>${p[1]}</h3>
 <div class="price">৳ ${p[3]}</div>
-<button onclick="alert('এটি নমুনা পণ্য। অর্ডার ব্যবস্থা পরে যুক্ত হবে।')">অর্ডার করুন</button>
-</div>`).join("");
+<button onclick="addToCart('${p[1]}',${p[3]})">কার্টে যোগ করুন</button></div>`).join("");
 }
-function showCategory(c){category=c;render()}
+function showCategory(c){category=c;render()} let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  document.getElementById("cartItems").innerHTML =
+    cart.map(item => item.name + " - ৳ " + item.price).join("<br>");
+  let total = cart.reduce((sum, item) => sum + item.price, 0);
+  document.getElementById("cartTotal").innerText = "মোট: ৳ " + total;
+}
 function filterProducts(){render()}
 render();
 </script> <div id="cart">
