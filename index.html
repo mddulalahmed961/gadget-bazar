@@ -89,11 +89,42 @@ document.getElementById("products").innerHTML=items.filter(p=>(category==="স�
 function showCategory(c){category=c;render()} let cart = [];
 
 function addToCart(name, price) {
-  cart.push({name, price});
+  let item = cart.find(p => p.name === name);
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({name, price, qty: 1});
+  }
+  showCart();
+}
+
+function showCart() {
   document.getElementById("cartItems").innerHTML =
-    cart.map(item => item.name + " - ৳ " + item.price).join("<br>");
-  let total = cart.reduce((sum, item) => sum + item.price, 0);
+    cart.map((item, i) => `
+      <div>
+        ${item.name} - ৳ ${item.price}
+        <button onclick="changeQty(${i},-1)">−</button>
+        ${item.qty}
+        <button onclick="changeQty(${i},1)">+</button>
+        <button onclick="removeItem(${i})">❌</button>
+      </div>
+    `).join("");
+
+  let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   document.getElementById("cartTotal").innerText = "মোট: ৳ " + total;
+}
+
+function changeQty(i, amount) {
+  cart[i].qty += amount;
+  if (cart[i].qty <= 0) {
+    cart.splice(i, 1);
+  }
+  showCart();
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  showCart();
 }
 function filterProducts(){render()}
 render();
