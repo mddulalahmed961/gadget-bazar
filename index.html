@@ -126,6 +126,20 @@ function removeItem(i) {
   cart.splice(i, 1);
   showCart();
 }
+function placeOrder() {
+  let name = document.getElementById("customerName").value;
+  let phone = document.getElementById("customerPhone").value;
+  let address = document.getElementById("customerAddress").value;
+
+  if (!name || !phone || !address || cart.length === 0) {
+    alert("সব তথ্য পূরণ করুন এবং কার্টে পণ্য যোগ করুন।");
+    return;
+  }
+
+  let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  alert("অর্ডার প্রস্তুত হয়েছে!\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + address + "\nমোট: ৳ " + total);
+}
 function filterProducts(){render()}
 render();
 </script> <div id="cart">
@@ -133,5 +147,13 @@ render();
   <div id="cartItems">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
   <h3 id="cartTotal">মোট: ৳ 0</h3>
 </div>
+div id="checkout">
+  <h2>📝 অর্ডারের তথ্য</h2>
+  <input id="customerName" placeholder="আপনার নাম">
+  <input id="customerPhone" placeholder="মোবাইল নম্বর">
+  <textarea id="customerAddress" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা"></textarea>
+  <button onclick="placeOrder()">অর্ডার নিশ্চিত করুন</button>
+</div>
+
 </body>
 </html>
