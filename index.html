@@ -152,20 +152,6 @@ function placeOrder() {
 
   window.open("https://wa.me/8801817224422?text=" + encodeURIComponent(message), "_blank");
 }
-  let name = document.getElementById("customerName").value;
-  let phone = document.getElementById("customerPhone").value;
-  let address = document.getElementById("customerAddress").value;
-
-  if (!name || !phone || !address || cart.length === 0) {
-    alert("সব তথ্য পূরণ করুন এবং কার্টে পণ্য যোগ করুন।");
-    return;
-  }
-
-  let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-  alert("অর্ডার প্রস্তুত হয়েছে!\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + address + "\nমোট: ৳ " + total);
-}
-function filterProducts(){render()}
 render();
 </script> <div id="cart">
   <h2>🛒 আমার শপিং কার্ট</h2>
